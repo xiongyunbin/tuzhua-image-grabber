@@ -1,0 +1,15 @@
+dist/
+private/
+*.pem
+*.crx
+*.psd
+.DS_Store
+.omx/
+产品介绍页设计参考/
+开发者整理/
+friend-test/
+图爪推广方案.md
+
+
+# Local Netlify folder
+.netlify

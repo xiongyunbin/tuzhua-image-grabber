@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>图爪 Image Grabber 隐私政策</title>
+    <style>
+      :root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      * { box-sizing: border-box; }
+      body { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; color: #18352c; background: #f7fbf9; line-height: 1.7; overflow-wrap: anywhere; }
+      h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: 0; }
+      h2 { margin-top: 28px; font-size: 18px; letter-spacing: 0; }
+      p, li { font-size: 15px; }
+      .meta { color: #5d756d; }
+      code { padding: 2px 5px; border-radius: 4px; background: #e6f3ee; overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>图爪 Image Grabber 隐私政策</h1>
+      <p class="meta">生效日期：2026 年 7 月 3 日</p>
+      <p>图爪 Image Grabber 的单一用途是帮助用户从当前网页识别、筛选和保存图片。扩展只在用户主动打开侧边栏或点击“刷新扫描”后处理当前标签页。</p>
+      <h2>处理的数据</h2>
+      <p>扩展处理当前网页的地址、标题、图片地址、图片尺寸、格式、替代文本及页面中的图片相关信息，以及用户设置的筛选尺寸、文件名模板、自动整理选项、保存目录授权和每日下载额度计数。</p>
+      <h2>用途、存储与保留</h2>
+      <p>数据仅用于扫描图片、显示预览、生成文件名、导出用户主动选择的 JSON 清单、保存图片和执行免费额度。偏好与每日下载额度计数保存在 Chrome 本地存储，目录授权保存在本地 IndexedDB。图爪不把浏览记录、网页内容、图片地址或下载记录上传给开发者。本地数据保留到用户清除扩展数据或卸载扩展为止。</p>
+      <h2>网络请求与共享</h2>
+      <p>为预览或下载图片，扩展会直接请求图片原站或其内容分发网络。目标网站可能像处理普通浏览器请求一样接收 IP 地址、User-Agent、来源页地址和其自身 Cookie 策略信息。图爪不把数据发送给广告平台、数据经纪商或开发者分析服务，不出售或共享用户数据。</p>
+      <h2>权限</h2>
+      <ul>
+        <li><code>&lt;all_urls&gt;</code> 与 <code>scripting</code>：在用户主动操作时扫描当前网页并访问跨域图片。</li>
+        <li><code>downloads</code>：保存用户选中的图片。</li>
+        <li><code>sidePanel</code>：显示侧边栏界面。</li>
+        <li><code>storage</code>：本地保存用户偏好和每日下载额度计数。</li>
+        <li><code>declarativeNetRequestWithHostAccess</code>：仅对扩展自身发起的图片请求临时补充来源信息，兼容防盗链网站。规则不匹配普通标签页请求，并最迟在浏览器会话结束时清除。</li>
+      </ul>
+      <h2>安全与有限使用</h2>
+      <p>图爪不执行远程托管代码。对信息的使用遵守 Chrome Web Store User Data Policy，包括 Limited Use 要求。数据只用于提供或改进明确展示的图片采集功能，不用于个性化广告、信用评估或无关目的。</p>
+      <h2>版权、更新与联系</h2>
+      <p>用户应仅下载和使用自己有权使用的图片。若数据处理方式变化，本政策会更新生效日期并披露重大变化。问题与删除请求可通过图爪 Chrome Web Store 商店页面的支持入口联系开发者。</p>
+    </main>
+  </body>
+</html>

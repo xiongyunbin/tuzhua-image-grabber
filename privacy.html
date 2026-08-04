@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>图爪 Image Grabber 隐私说明</title>
+    <style>
+      :root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      * { box-sizing: border-box; }
+      body { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; color: #18352c; background: #f7fbf9; line-height: 1.7; overflow-wrap: anywhere; }
+      h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: 0; }
+      h2 { margin-top: 28px; font-size: 18px; letter-spacing: 0; }
+      p, li { font-size: 15px; }
+      .meta { color: #5d756d; }
+      a { color: #087858; }
+      code { padding: 2px 5px; border-radius: 4px; background: #e6f3ee; overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>图爪 Image Grabber 隐私说明</h1>
+      <p class="meta">生效日期：2026 年 7 月 10 日</p>
+
+      <p>图爪 Image Grabber 的单一用途是帮助用户从当前网页识别、筛选和保存图片。扩展只在用户主动打开侧边栏或点击“刷新扫描”后处理当前标签页。</p>
+
+      <h2>处理的数据</h2>
+      <ul>
+        <li>当前网页的地址、标题、图片地址、图片尺寸、格式、替代文本及页面中的图片相关信息。</li>
+        <li>用户在扩展内设置的筛选尺寸、文件名模板、自动整理选项、保存目录授权、每日下载额度计数和激活状态。</li>
+      </ul>
+
+      <h2>数据用途与存储</h2>
+      <p>上述数据仅用于扫描图片、显示预览、生成文件名、导出用户主动选择的 JSON 清单、保存图片、执行免费额度和确认会员权益。筛选偏好、每日下载额度计数和激活状态保存在 Chrome 本地存储中；保存目录授权保存在浏览器本地的 IndexedDB 中。激活码仅使用扩展内置公钥在本地验签，不会上传给开发者。扩展不建立开发者服务器数据库，不将浏览记录、网页内容、图片地址或下载记录上传给开发者。</p>
+
+      <h2>网络请求与第三方</h2>
+      <p>为加载预览或下载用户选择的图片，扩展会直接向该图片原本所在的网站或内容分发网络发出请求。与普通浏览器请求一样，目标网站可能接收到 IP 地址、User-Agent、来源页地址和其自身设置的 Cookie 策略信息。图爪不会把这些数据发送给广告平台、数据经纪商或开发者控制的分析服务，也不会出售或共享用户数据。</p>
+
+      <h2>权限说明</h2>
+      <ul>
+        <li><code>&lt;all_urls&gt;</code> 与 <code>scripting</code>：在用户主动操作时扫描当前网页，并访问跨域图片资源。</li>
+        <li><code>downloads</code>：保存用户选中的图片。</li>
+        <li><code>sidePanel</code>：在 Chrome 侧边栏显示操作界面。</li>
+        <li><code>storage</code>：在本地保存筛选、命名偏好、每日下载额度计数和激活状态。</li>
+        <li><code>declarativeNetRequestWithHostAccess</code>：仅对扩展自身发起的图片请求临时补充来源信息，兼容部分启用防盗链的网站。规则不会匹配普通标签页发起的请求，并且最迟在当前浏览器会话结束时清除。</li>
+      </ul>
+
+      <h2>保留、删除与安全</h2>
+      <p>本地偏好会保留到用户清除扩展数据或卸载扩展为止。用户可在 Chrome 扩展管理页删除扩展及其本地数据。图爪不执行远程托管代码；扩展逻辑全部包含在安装包内。所有外部图片请求使用图片原站提供的 HTTP 或 HTTPS 地址，建议仅在可信网站上使用本工具。</p>
+
+      <h2>有限使用承诺</h2>
+      <p>图爪对信息的使用遵守 Chrome Web Store User Data Policy，包括 Limited Use 要求。数据只用于提供或改进扩展明确展示的图片采集功能，不用于个性化广告、信用评估或与该单一用途无关的目的。</p>
+
+      <h2>儿童与版权</h2>
+      <p>本扩展不面向儿童，也不会主动收集年龄信息。用户应仅下载和使用自己有权使用的图片，并遵守图片来源网站的服务条款及适用法律。</p>
+
+      <h2>政策更新与联系</h2>
+      <p>若数据处理方式发生变化，本说明会同步更新生效日期，并在扩展或商店页面中披露重大变化。问题与删除请求可通过图爪的 Chrome Web Store 支持入口联系开发者。</p>
+    </main>
+  </body>
+</html>

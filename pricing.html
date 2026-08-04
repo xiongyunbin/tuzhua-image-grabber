@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>升级图爪 Image Grabber</title>
+    <script src="pricing.js" defer></script>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #10231d;
+        --muted: #63766f;
+        --line: rgba(33, 126, 93, 0.18);
+        --accent: #0d8f69;
+        --gold: #c9941f;
+        --mint: #7ce8ba;
+        --panel: rgba(255, 255, 255, 0.94);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(238, 250, 245, 0.92)),
+          linear-gradient(145deg, #eefaf5 0%, #d6f2e6 52%, #f9f4df 100%);
+        color: var(--ink);
+        font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+      }
+
+      main {
+        width: min(1180px, 100%);
+        margin: 0 auto;
+        padding: 36px 18px 44px;
+      }
+
+      header {
+        display: grid;
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+
+      .header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .language-button {
+        min-width: 82px;
+        min-height: 38px;
+        padding: 0 14px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: rgba(255, 255, 255, 0.82);
+        color: var(--ink);
+        cursor: pointer;
+        font: inherit;
+        font-weight: 700;
+      }
+
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: clamp(28px, 5vw, 46px);
+        line-height: 1.1;
+        letter-spacing: 0;
+      }
+
+      header p {
+        max-width: 820px;
+        color: var(--muted);
+        font-size: 16px;
+      }
+
+      .notice,
+      .plan,
+      .next-step {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        box-shadow: 0 18px 42px rgba(16, 35, 29, 0.12);
+      }
+
+      .notice {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+        padding: 14px 16px;
+      }
+
+      .notice strong {
+        display: block;
+        margin-bottom: 2px;
+      }
+
+      .notice span {
+        color: var(--muted);
+      }
+
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .plans.global-plans {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .plan {
+        position: relative;
+        display: flex;
+        min-height: 368px;
+        flex-direction: column;
+        gap: 14px;
+        padding: 22px;
+      }
+
+      .plan.featured {
+        border-color: rgba(124, 232, 186, 0.88);
+        background: linear-gradient(180deg, #e8fbf3, #ffffff);
+      }
+
+      .plan h2 {
+        font-size: 20px;
+        letter-spacing: 0;
+      }
+
+      .price {
+        color: var(--accent);
+        font-size: 28px;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      .price small {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      ul {
+        display: grid;
+        gap: 8px;
+        margin: 4px 0 18px;
+        padding: 16px 0 0;
+        border-top: 1px solid var(--line);
+        color: #274a40;
+        list-style: none;
+      }
+
+      li::before {
+        color: var(--accent);
+        content: "✓ ";
+        font-weight: 800;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        margin-top: auto;
+        padding: 0 16px;
+        border-radius: 7px;
+        background: linear-gradient(135deg, #08745a, #12aa7f);
+        color: #fff;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .featured .button {
+        background: linear-gradient(135deg, #08745a, #12aa7f);
+      }
+
+      .button.disabled {
+        border: 1px solid var(--line);
+        background: #e8efec;
+        color: var(--muted);
+        cursor: not-allowed;
+      }
+
+      .badge {
+        position: absolute;
+        right: 16px;
+        top: 18px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        background: var(--mint);
+        color: var(--ink);
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .summary {
+        min-height: 52px;
+        color: var(--muted);
+      }
+
+      .next-step {
+        margin-top: 18px;
+        padding: 16px;
+        color: var(--muted);
+      }
+
+      .next-step strong {
+        color: var(--ink);
+      }
+
+      @media (max-width: 960px) {
+        .plans {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        .notice,
+        .plans {
+          grid-template-columns: 1fr;
+        }
+
+        .notice {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="header-row">
+          <h1>升级图爪</h1>
+          <button id="pricingLanguageToggle" class="language-button" type="button">English</button>
+        </div>
+        <p>免费版每天可下载 40 张图片。高频采集、自动整理和长期素材归档，可以在免费、月付、年付和创始买断四档中选择。</p>
+      </header>
+
+      <section class="notice" aria-label="额度提醒">
+        <div>
+          <strong>你已经触达免费版的高频使用区间</strong>
+          <span>继续批量下载会消耗大量整理时间，升级后可以把图爪当成日常素材工作台使用。</span>
+        </div>
+        <a class="button" href="#plans">查看方案</a>
+      </section>
+
+      <section id="plans" class="plans" aria-label="会员方案">
+        <article class="plan">
+          <h2>免费版</h2>
+          <div class="price">¥0 <small>长期可用</small></div>
+          <p class="summary">体验完整的扫描、筛选和基础下载流程。</p>
+          <ul>
+            <li>每日 40 张下载额度</li>
+            <li>扫描与预览网页图片</li>
+            <li>尺寸、格式与关键词筛选</li>
+          </ul>
+          <a class="button" href="support.html">继续免费使用</a>
+        </article>
+
+        <article class="plan">
+          <h2>月付版</h2>
+          <div class="price">¥9.9 <small>/ 月</small></div>
+          <p class="summary">适合不定期集中下载、希望灵活开通的用户。</p>
+          <ul>
+            <li>更高下载额度</li>
+            <li>自动去重与批量整理</li>
+            <li>完整命名与目录能力</li>
+          </ul>
+          <a class="button" href="https://www.afdian.com/item/0301c5087c6911f1bfb15254001e7c00" target="_blank" rel="noreferrer">立即购买</a>
+        </article>
+
+        <article class="plan featured">
+          <span class="badge">更划算</span>
+          <h2>年付版</h2>
+          <div class="price">¥69 <small>/ 年</small></div>
+          <p class="summary">适合持续收集素材、经常批量下载的用户。</p>
+          <ul>
+            <li>包含月度版全部权限</li>
+            <li>折合约 ¥5.8 / 月</li>
+            <li>订阅期内持续更新</li>
+          </ul>
+          <a class="button" href="https://www.afdian.com/item/de19a31e7c6811f188075254001e7c00" target="_blank" rel="noreferrer">立即购买</a>
+        </article>
+
+        <article class="plan">
+          <span class="badge">前 50 名</span>
+          <h2>创始买断版</h2>
+          <div class="price">¥99 <small>/ 前 50 名</small></div>
+          <p class="summary">适合长期高频采集、希望一次开通的早期用户。</p>
+          <ul>
+            <li>长期授权权益</li>
+            <li>适合持续素材归档</li>
+            <li>首批 50 名限定</li>
+          </ul>
+          <a class="button" href="https://www.afdian.com/item/cf0a64127c6811f1946152540025c377" target="_blank" rel="noreferrer">立即购买</a>
+        </article>
+      </section>
+
+      <section class="next-step">
+        <p><strong>已经购买？</strong>复制收到的激活码，回到图爪侧边栏点击“激活”，验证成功后即可解除每日下载限制。</p>
+      </section>
+    </main>
+  </body>
+</html>

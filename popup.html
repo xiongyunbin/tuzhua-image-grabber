@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>图爪 Image Grabber</title>
+    <style>
+      html,
+      body {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        height: 100vh;
+        min-height: 100vh;
+        margin: 0;
+        overflow-x: hidden;
+      }
+    </style>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" class="brand-icon">
+        <div>
+          <h1>图爪</h1>
+          <p>Image Grabber</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="languageButton" class="language-button" type="button" title="Switch to English" aria-label="Switch to English">EN</button>
+        <button id="scanButton" class="scan-button primary" title="刷新扫描当前页面" aria-label="刷新扫描当前页面" data-i18n-title="scan_button_title" data-i18n-aria-label="scan_button_title">
+          <span class="icon">⟳</span>
+          <span data-i18n="scan_button">刷新扫描</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-label="工具介绍" data-i18n-aria-label="intro_aria">
+        <strong data-i18n="intro_title">当前网页的大图，一次整理好</strong>
+        <p data-i18n="intro_description">自动提取并按页面顺序展示大图，过滤无关小图和重复图片，支持筛选、命名与批量保存。</p>
+        <div class="intro-tags" aria-label="核心卖点" data-i18n-aria-label="features_aria">
+          <span data-i18n="feature_large_images">大图筛选</span>
+          <span data-i18n="feature_dedupe">自动去重</span>
+          <span data-i18n="feature_page_order">页面顺序</span>
+          <span data-i18n="feature_batch_download">批量下载</span>
+        </div>
+      </section>
+
+      <section class="quota-panel" aria-label="免费额度" data-i18n-aria-label="quota_aria">
+        <div>
+          <strong id="quotaTitle">免费版</strong>
+          <span id="quotaDetail">今日可免费下载 40 张图片。</span>
+        </div>
+        <div class="quota-actions">
+          <button id="activationButton" class="text-button subtle" type="button" data-i18n="activate">激活</button>
+          <button id="upgradeButton" class="text-button upgrade-button" type="button" data-i18n="upgrade">升级</button>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="筛选工具" data-i18n-aria-label="toolbar_aria">
+        <div class="action-row">
+          <label class="checkline">
+            <input id="selectAllInput" type="checkbox">
+            <span data-i18n="select_all_visible">全选可见</span>
+          </label>
+          <button id="downloadButton" class="text-button" disabled data-i18n="download_selected">下载选中</button>
+          <button id="copyButton" class="text-button" disabled data-i18n="copy_url">复制 URL</button>
+          <button id="exportButton" class="text-button subtle" disabled data-i18n="export_json">导出 JSON</button>
+        </div>
+
+        <details class="filter-panel">
+          <summary data-i18n="filter">筛选</summary>
+          <label class="search-wrap">
+            <span class="icon">⌕</span>
+            <input id="searchInput" type="search" placeholder="搜索 URL、来源或描述" data-i18n-placeholder="search_placeholder">
+          </label>
+
+          <div class="filter-row">
+            <label>
+              <span data-i18n="min_width">最小宽</span>
+              <input id="minWidthInput" type="number" min="0" step="50" value="300">
+            </label>
+            <label>
+              <span data-i18n="min_height">最小高</span>
+              <input id="minHeightInput" type="number" min="0" step="50" value="300">
+            </label>
+            <label>
+              <span data-i18n="type">类型</span>
+              <select id="typeSelect">
+                <option value="" data-i18n="all">全部</option>
+              </select>
+            </label>
+          </div>
+        </details>
+
+        <div class="download-row">
+          <div class="directory-actions">
+            <button id="chooseDirectoryButton" class="text-button" type="button" data-i18n="choose_directory">选择保存目录</button>
+            <button id="clearDirectoryButton" class="text-button subtle" type="button" data-i18n="clear_directory">清除目录</button>
+          </div>
+          <p id="directoryStatus" class="directory-status">未选择目录，下载时会先询问保存位置。</p>
+          <input id="saveAsInput" type="checkbox" hidden>
+          <label class="checkline organize-option">
+            <input id="autoOrganizeInput" type="checkbox">
+            <span data-i18n="auto_organize">按网站自动建立文件夹</span>
+          </label>
+          <label class="filename-pattern">
+            <span data-i18n="filename_template">文件名模板</span>
+            <input id="filenamePatternInput" type="text" value="{index}-{title}-{width}x{height}" maxlength="100">
+          </label>
+        </div>
+      </section>
+
+      <section class="status" id="statusBox" role="status" hidden></section>
+
+      <section class="summary" aria-label="图片统计" data-i18n-aria-label="summary_aria">
+        <div>
+          <strong id="totalCount">0</strong>
+          <span data-i18n="found">发现</span>
+        </div>
+        <div>
+          <strong id="visibleCount">0</strong>
+          <span data-i18n="visible">可见</span>
+        </div>
+        <div>
+          <strong id="selectedCount">0</strong>
+          <span data-i18n="selected">选中</span>
+        </div>
+      </section>
+
+      <section id="imageGrid" class="image-grid" aria-label="图片结果" data-i18n-aria-label="results_aria"></section>
+
+      <footer class="app-footer">
+        <span data-i18n="copyright_notice">请仅下载和使用你有权使用的图片。</span>
+        <a href="privacy.html" target="_blank" rel="noreferrer" data-i18n="privacy">隐私说明</a>
+      </footer>
+    </main>
+
+    <dialog id="activationDialog" class="activation-dialog">
+      <form id="activationForm" class="activation-form">
+        <div class="dialog-heading">
+          <div>
+            <strong data-i18n="activation_title">激活图爪会员</strong>
+            <span id="currentLicenseDetail">输入购买后收到的激活码。</span>
+          </div>
+          <button id="closeActivationButton" class="dialog-close" type="button" aria-label="关闭" data-i18n-aria-label="close">×</button>
+        </div>
+        <label for="activationCodeInput" data-i18n="activation_code">激活码</label>
+        <textarea id="activationCodeInput" rows="4" autocomplete="off" spellcheck="false" placeholder="TZA1..."></textarea>
+        <p id="activationError" class="activation-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button id="cancelActivationButton" class="text-button subtle" type="button" data-i18n="cancel">取消</button>
+          <button id="submitActivationButton" class="text-button" type="submit" data-i18n="confirm_activation">确认激活</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="imageCardTemplate">
+      <article class="image-card">
+        <label class="card-check">
+          <input type="checkbox">
+        </label>
+        <a class="thumb-link" target="_blank" rel="noreferrer">
+          <img alt="" loading="lazy">
+          <div class="meta-line">
+            <span class="badge source"></span>
+            <span class="badge dimensions"></span>
+            <span class="badge extension"></span>
+          </div>
+        </a>
+        <div class="card-body">
+          <p class="url-line" title=""></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="dev-config.js"></script>
+    <script src="i18n.js"></script>
+    <script src="license.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

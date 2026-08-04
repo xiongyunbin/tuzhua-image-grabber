@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>图爪商店截图舞台</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { width: 1280px; height: 800px; margin: 0; overflow: hidden; font-family: Arial, sans-serif; }
+      body { display: grid; grid-template-rows: 54px 1fr; background: #eef3f1; color: #17241f; }
+      .browser-bar { display: flex; align-items: center; gap: 12px; padding: 0 18px; background: #2f3231; color: white; }
+      .browser-dot { width: 12px; height: 12px; border-radius: 50%; background: #7d8582; }
+      .address { flex: 1; padding: 9px 16px; border-radius: 6px; background: #454a48; color: #d9dfdd; font-size: 13px; }
+      .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 420px; min-height: 0; }
+      .page { overflow: hidden; background: #f5f7f6; }
+      .site-header { display: flex; align-items: center; justify-content: space-between; height: 62px; padding: 0 34px; border-bottom: 1px solid #d9e0dd; background: white; }
+      .site-name { font-size: 20px; font-weight: 800; }
+      .site-nav { display: flex; gap: 22px; color: #607069; font-size: 12px; }
+      .page-content { padding: 28px 34px 40px; }
+      .eyebrow { color: #087858; font-size: 12px; font-weight: 800; text-transform: uppercase; }
+      h1 { max-width: 650px; margin: 8px 0 22px; font-size: 38px; line-height: 1.06; letter-spacing: 0; }
+      .art-grid { display: grid; grid-template-columns: 1.35fr 0.9fr; grid-template-rows: 270px 250px; gap: 14px; }
+      .art-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .art-grid img:first-child { grid-row: 1 / 3; }
+      .panel-frame { width: 420px; height: 746px; border: 0; border-left: 1px solid #172f27; background: #073e30; }
+    </style>
+  </head>
+  <body>
+    <div class="browser-bar">
+      <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+      <div class="address">https://example.test/portfolio/brand-system</div>
+    </div>
+    <div class="workspace">
+      <section class="page">
+        <header class="site-header">
+          <div class="site-name">FORM / STUDY</div>
+          <nav class="site-nav"><span>WORK</span><span>ARCHIVE</span><span>ABOUT</span></nav>
+        </header>
+        <main class="page-content">
+          <div class="eyebrow">Visual identity / selected work</div>
+          <h1>Color, structure and rhythm across a flexible image system.</h1>
+          <div class="art-grid">
+            <img src="../assets/demo/demo-01.png" alt="">
+            <img src="../assets/demo/demo-02.png" alt="">
+            <img src="../assets/demo/demo-03.png" alt="">
+          </div>
+        </main>
+      </section>
+      <iframe class="panel-frame" src="../../popup.html" title="图爪侧边栏"></iframe>
+    </div>
+  </body>
+</html>

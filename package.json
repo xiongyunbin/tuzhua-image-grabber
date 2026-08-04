@@ -1,0 +1,11 @@
+{
+  "name": "tuzhua-image-grabber",
+  "version": "1.0.6",
+  "private": true,
+  "license": "MIT",
+  "description": "从当前网页提取、筛选、预览并批量下载大图，按页面顺序展示并自动去重。",
+  "scripts": {
+    "build:firefox": "sh scripts/build-firefox-package.sh",
+    "test": "python3 -m json.tool manifest.json >/dev/null && python3 -m json.tool manifest.firefox.json >/dev/null && node --check background.js && node --check popup.js && node --check i18n.js && node --check license.js && node --check content-scan.js && node --check scripts/generate-license-keypair.js && node --check scripts/generate-license-codes.js && node --check tests/smoke-test.js && node --check tests/popup-preview-test.js && node --check tests/background-referer-test.js && node --check tests/store-compliance-test.js && node --check tests/usage-quota-test.js && node --check tests/license-test.js && node --check tests/i18n-test.js && node tests/smoke-test.js && node tests/popup-preview-test.js && node tests/background-referer-test.js && node tests/store-compliance-test.js && node tests/usage-quota-test.js && node tests/license-test.js && node tests/i18n-test.js"
+  }
+}

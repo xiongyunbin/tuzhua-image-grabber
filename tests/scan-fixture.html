@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <title>图爪测试页面</title>
+    <meta property="og:image" content="/assets/social-card.webp">
+    <style>
+      .hero {
+        width: 320px;
+        height: 180px;
+        background-image: url("./assets/background.avif");
+      }
+    </style>
+  </head>
+  <body>
+    <img src="./assets/photo.jpg" srcset="./assets/photo-small.jpg 480w, ./assets/photo-large.jpg 1200w" alt="主图">
+    <img src="./assets/icon-small.png" alt="icon" width="64" height="64">
+    <img data-src="./assets/lazy.png" alt="懒加载图">
+    <img src="./assets/animated-scene.gif" alt="正文动图" width="720" height="405">
+    <img src="./assets/loading-spinner.gif" alt="loading" width="48" height="48">
+    <picture>
+      <source srcset="./assets/picture.webp 1x, ./assets/picture@2x.webp 2x">
+      <img src="./assets/fallback.jpg" alt="picture 图">
+    </picture>
+    <div class="hero" aria-label="背景图"></div>
+    <script type="application/ld+json">
+      {
+        "image": "https://example.com/json-ld-image.png"
+      }
+    </script>
+  </body>
+</html>
