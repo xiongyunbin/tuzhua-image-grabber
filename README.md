@@ -1,5 +1,7 @@
 # 图爪 Image Grabber
 
+![图爪 Image Grabber 宣传横幅](store-listing/assets/promo-marquee-1400x560.png)
+
 图爪是一个 Chrome Manifest V3 图片采集扩展。用户主动打开侧边栏后，它会扫描当前网页中的大图，过滤无关小图和重复变体，按页面展示顺序提供预览、筛选、批量下载、复制 URL 和 JSON 导出。
 
 ## 功能
@@ -14,6 +16,20 @@
 - 支持本地验签激活月付、年付和创始买断权益，无需登录
 - 自定义文件名模板，并可按来源网站建立保存文件夹
 - WebP / AVIF 在写入指定目录时转换为 PNG
+
+## 界面预览
+
+### 扫描与批量选择
+
+![扫描网页大图并批量选择](store-listing/assets/screenshots/01-scan-and-preview.png)
+
+### 按尺寸和类型筛选
+
+![按尺寸和类型筛选图片](store-listing/assets/screenshots/02-filter-large-images.png)
+
+### 文件夹与命名模板
+
+![设置保存文件夹和文件名模板](store-listing/assets/screenshots/03-organize-and-name.png)
 
 ## 本地开发
 
